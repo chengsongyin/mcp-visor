@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-visor"
+version = "0.1.0"
+description = "MCP server that executes tools inside an isolated Docker sandbox."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=1.9.0",
+  "pydantic>=2.7.0",
+]
+
+[project.scripts]
+mcp-visor = "mcp_visor.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_visor"]
